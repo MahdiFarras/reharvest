@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReHarvest | Pasar Digital Hasil Panen Lokal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand" data-view="beranda" aria-label="Beranda ReHarvest">
+        <img src="img/logo.jpg" alt="Logo ReHarvest" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">ReHarvest</span>
+          <span class="brand-sub">Panen Lokal, Harga Akal</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="buyerNav" aria-label="Navigasi Utama">
+        <button class="nav-link active" data-view="beranda">Beranda</button>
+        <button class="nav-link" data-view="katalog">Katalog</button>
+        <button class="nav-link" data-view="bundles">Smart Bundles</button>
+        <button class="nav-link" data-view="demand">Demand Request</button>
+      </nav>
+
+      <nav class="nav-links hidden" id="sellerNav" aria-label="Navigasi Penjual">
+        <button class="nav-link active" data-seller-tab="ringkasan">Ringkasan</button>
+        <button class="nav-link" data-seller-tab="produk">Produk &amp; Stok</button>
+        <button class="nav-link" data-seller-tab="unggah">Unggah Panen</button>
+        <button class="nav-link" data-seller-tab="pesanan">Pesanan Masuk <span class="pill-count" id="sellerOrderCount">0</span></button>
+        <button class="nav-link" data-seller-tab="permintaan">Permintaan UMKM</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="role-switch" role="group" aria-label="Pilih Peran">
+          <button class="role-btn active" id="roleBuyerBtn" data-role="buyer">Pembeli</button>
+          <button class="role-btn" id="roleSellerBtn" data-role="seller">Petani</button>
+        </div>
+
+        <button class="icon-btn cart-trigger" id="cartBtn" data-view="checkout" title="Keranjang Belanja">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button class="profile-trigger" id="profileBtn" title="Profil &amp; Akun">
+          <span class="avatar-dot" id="userAvatarInitial">N</span>
+          <span class="profile-label" id="userShortName">Masuk</span>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer hidden" id="mobileDrawer">
+      <div class="mobile-drawer-links" id="mobileDrawerLinks"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="appMain">
+    <!-- ==================== VIEW: BERANDA ==================== -->
+    <section class="view active" id="view-beranda">
+      <div class="container">
+        <!-- Hero Banner -->
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="eyebrow">Langsung dari Kebun Jawa Timur &amp; Jawa Barat</span>
+            <h1>Bersama wujudkan pangan lokal yang lebih baik.</h1>
+            <p class="hero-lead">Sayur dan buah segar yang tidak lolos standar ritel, tetap bernutrisi penuh dengan harga sampai 45% lebih hemat untuk anak kos, rumah tangga, dan UMKM kuliner.</p>
+
+            <form class="hero-search" id="heroSearchForm">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="heroSearchInput" placeholder="Cari wortel, tomat, petani Batu, atau paket sop..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary">Cari</button>
+            </form>
+
+            <div class="hero-quick-tags">
+              <span>Populer hari ini:</span>
+              <button type="button" class="chip-link" data-quick-search="Wortel">Wortel Mini</button>
+              <button type="button" class="chip-link" data-quick-search="Tomat">Tomat Surplus</button>
+              <button type="button" class="chip-link" data-quick-search="Apel">Apel Malang</button>
+              <button type="button" class="chip-link" data-view="bundles">Paket Sop Rp15rb</button>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="img/hero-harvest.jpg" alt="Hasil panen segar petani lokal ReHarvest" />
+            <div class="hero-floating-card">
+              <div class="floating-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9-4.03-9-9-4.97 0-9 4.03-9 9 0 4.97 4.03 9 9 9z"/></svg>
+              </div>
+              <div>
+                <strong id="impactKgStat">1.284 kg</strong>
+                <span>Hasil panen terselamatkan bulan ini</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Visual Stats Strip -->
+        <div class="impact-strip">
+          <div class="impact-item">
+            <div class="impact-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <strong>Hemat 30% s/d 45%</strong>
+              <span>Lebih murah dari ritel modern</span>
+            </div>
+          </div>
+          <div class="impact-item">
+            <div class="impact-icon warm">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <strong>Foto Kondisi Aktual</strong>
+              <span>Detail minus &amp; batas konsumsi jelas</span>
+            </div>
+          </div>
+          <div class="impact-item">
+            <div class="impact-icon lime">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <div>
+              <strong>Patungan Ongkir</strong>
+              <span>Gabung rute searah mulai Rp5.000</span>
+            </div>
+          </div>
+          <div class="impact-item">
+            <div class="impact-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <strong>24 Kelompok Tani</strong>
+              <span>Batu, Pujon, Dieng &amp; Lembang</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk Pilihan Hari Ini -->
+        <div class="section-header">
+          <div>
+            <h2>Produk Pilihan Hari Ini</h2>
+            <p>Baru dipanen, disortir jujur, dan siap kirim hari ini.</p>
+          </div>
+          <button class="btn-link" data-view="katalog">Lihat semua katalog &rarr;</button>
+        </div>
+        <div class="product-grid" id="homeProductGrid"></div>
+
+        <!-- Smart Bundles Preview -->
+        <div class="section-header spaced">
+          <div>
+            <h2>Smart Cooking Bundles</h2>
+            <p>Paket porsi pas untuk anak kos &amp; dapur rumahan tanpa sisa bahan terbuang.</p>
+          </div>
+          <button class="btn-link" data-view="bundles">Semua paket masak &rarr;</button>
+        </div>
+        <div class="bundle-grid" id="homeBundleGrid"></div>
+
+        <!-- UMKM Demand Request Banner -->
+        <div class="cta-banner">
+          <div class="cta-banner-text">
+            <span class="badge-warm">Khusus UMKM Kuliner &amp; Katering</span>
+            <h3>Butuh pasokan sayur rutin sesuai budget dapur?</h3>
+            <p>Tulis jenis komoditas, jumlah kilogram, dan anggaranmu di Demand Request. Petani lokal terdekat akan langsung mengirimkan penawaran terbaik.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <button class="btn btn-primary btn-lg" data-view="demand">Buat Demand Request</button>
+            <button class="btn btn-outline-light" id="ctaSwitchSeller">Daftar Jadi Petani Mitra</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: KATALOG ==================== -->
+    <section class="view" id="view-katalog">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <h1>Katalog Hasil Tani Nonstandar</h1>
+            <p>Semua foto menampilkan kondisi asli panen beserta estimasi daya tahannya.</p>
+          </div>
+          <div class="catalog-search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="catalogSearchInput" placeholder="Cari sayur, buah, atau pemasok..." />
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="categoryFilterPills">
+            <button class="filter-pill active" data-cat="semua">Semua</button>
+            <button class="filter-pill" data-cat="sayur">Sayur</button>
+            <button class="filter-pill" data-cat="buah">Buah</button>
+            <button class="filter-pill" data-cat="bumbu">Bumbu &amp; Cabai</button>
+          </div>
+
+          <div class="filter-selects">
+            <select id="conditionFilter" aria-label="Filter Kondisi">
+              <option value="semua">Semua Kondisi</option>
+              <option value="Ukuran Mini">Ukuran Mini</option>
+              <option value="Bentuk Unik">Bentuk Unik</option>
+              <option value="Surplus Panen">Surplus Panen</option>
+              <option value="Bintik Alami">Bintik Alami</option>
+            </select>
+
+            <select id="locationFilter" aria-label="Filter Wilayah">
+              <option value="semua">Semua Wilayah</option>
+              <option value="Batu">Batu, Jawa Timur</option>
+              <option value="Pujon">Pujon, Malang</option>
+              <option value="Pasuruan">Pasuruan</option>
+              <option value="Dieng">Dieng, Wonosobo</option>
+              <option value="Lembang">Lembang, Bandung</option>
+            </select>
+
+            <select id="sortFilter" aria-label="Urutkan">
+              <option value="featured">Urutkan: Rekomendasi</option>
+              <option value="price-asc">Harga Termurah</option>
+              <option value="price-desc">Harga Tertinggi</option>
+              <option value="discount">Diskon Terbesar</option>
+              <option value="fresh">Paling Baru Panen</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-meta" id="catalogResultMeta">Menampilkan produk</div>
+        <div class="product-grid" id="catalogProductGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: SMART COOKING BUNDLES ==================== -->
+    <section class="view" id="view-bundles">
+      <div class="container">
+        <div class="bundle-hero">
+          <div class="bundle-hero-text">
+            <span class="eyebrow">Porsi Pas, Anti Mubazir</span>
+            <h1>Smart Cooking Bundles</h1>
+            <p>Kombinasi beberapa sayur dan buah nonstandar dalam porsi sekali atau dua kali masak. Lebih hemat dibanding beli satuan, cocok untuk mahasiswa, anak kos, dan keluarga kecil.</p>
+          </div>
+          <div class="bundle-hero-pills">
+            <button class="filter-pill active" data-bundle-cat="semua">Semua Paket</button>
+            <button class="filter-pill" data-bundle-cat="kos">Anak Kos (1-2 Porsi)</button>
+            <button class="filter-pill" data-bundle-cat="keluarga">Keluarga (3-4 Porsi)</button>
+            <button class="filter-pill" data-bundle-cat="umkm">Stok UMKM</button>
+          </div>
+        </div>
+
+        <div class="bundle-grid large" id="allBundleGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: DEMAND REQUEST & SELLER MATCHING ==================== -->
+    <section class="view" id="view-demand">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <h1>Demand Request &amp; Seller Matching</h1>
+            <p>Tentukan kebutuhan bahan bakumu, sistem kami akan mencocokkan langsung dengan stok petani terdekat.</p>
+          </div>
+        </div>
+
+        <div class="demand-layout">
+          <!-- Left: Form -->
+          <div class="card form-card">
+            <h3>Buat Permintaan Produk</h3>
+            <p class="muted-text">Isi detail komoditas yang kamu cari beserta anggaran maksimalnya.</p>
+            <form id="demandForm" class="stack-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="reqCategory">Kategori</label>
+                  <select id="reqCategory" required>
+                    <option value="Sayur">Sayur</option>
+                    <option value="Buah">Buah</option>
+                    <option value="Bumbu">Bumbu &amp; Cabai</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="reqProduct">Komoditas yang Dicari</label>
+                  <input type="text" id="reqProduct" placeholder="Contoh: Kentang, Tomat, Wortel" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="reqQty">Jumlah Kebutuhan (kg)</label>
+                  <input type="number" id="reqQty" min="1" max="500" value="10" required />
+                </div>
+                <div class="field">
+                  <label for="reqBudget">Anggaran Total (Rp)</label>
+                  <input type="number" id="reqBudget" min="10000" step="5000" value="100000" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reqLocation">Lokasi Pengiriman</label>
+                <select id="reqLocation" required>
+                  <option value="Surabaya Timur (Area ITS / Sukolilo)">Surabaya Timur (Area ITS / Sukolilo)</option>
+                  <option value="Surabaya Pusat">Surabaya Pusat</option>
+                  <option value="Surabaya Barat">Surabaya Barat</option>
+                  <option value="Sidoarjo">Sidoarjo</option>
+                  <option value="Malang Kota">Malang Kota</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="reqNotes">Catatan Kondisi (Opsional)</label>
+                <textarea id="reqNotes" rows="3" placeholder="Contoh: Ukuran kecil tidak masalah, yang penting masih keras untuk bahan soto atau sambal."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Kirim Permintaan &amp; Cari Pemasok</button>
+            </form>
+          </div>
+
+          <!-- Right: Matched Offers & Active Requests -->
+          <div class="demand-results">
+            <div class="card">
+              <div class="card-head-inline">
+                <div>
+                  <h3>Penawaran Cocok dari Pemasok</h3>
+                  <p class="muted-text" id="matchSubtitle">Menampilkan pencocokan otomatis berdasarkan stok petani aktif.</p>
+                </div>
+                <span class="badge-green" id="matchCountBadge">0 Cocok</span>
+              </div>
+              <div class="match-list" id="sellerMatchList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head-inline">
+                <h3>Riwayat Permintaanmu</h3>
+                <span class="muted-text" id="myRequestCount">0 permintaan</span>
+              </div>
+              <div class="request-history-list" id="demandHistoryList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: KERANJANG & CHECKOUT ==================== -->
+    <section class="view" id="view-checkout">
+      <div class="container">
+        <div class="page-head">
+          <div>
+            <h1>Keranjang &amp; Checkout</h1>
+            <p>Pilih opsi pengiriman gabungan untuk patungan ongkir lebih hemat.</p>
+          </div>
+          <button class="btn btn-outline" data-view="katalog">&larr; Lanjut Belanja</button>
+        </div>
+
+        <div id="checkoutEmptyState" class="empty-state hidden">
+          <div class="empty-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </div>
+          <h3>Keranjang belanjamu masih kosong</h3>
+          <p>Yuk pilih sayur, buah nonstandar, atau paket Smart Cooking Bundles segar dari petani lokal.</p>
+          <div class="empty-actions">
+            <button class="btn btn-primary" data-view="katalog">Jelajahi Katalog</button>
+            <button class="btn btn-outline" data-view="bundles">Lihat Smart Bundles</button>
+          </div>
+        </div>
+
+        <div class="checkout-grid" id="checkoutContent">
+          <!-- Column 1: Cart Items -->
+          <div class="card">
+            <div class="card-head-inline">
+              <h3>Keranjang Belanja</h3>
+              <span class="muted-text" id="cartItemCountLabel">0 produk</span>
+            </div>
+            <div class="cart-items-list" id="cartItemsList"></div>
+            <div class="savings-box" id="cartSavingsBox">
+              <span>Estimasi hemat dibanding supermarket</span>
+              <strong id="cartSavingsAmount">Rp0</strong>
+            </div>
+          </div>
+
+          <!-- Column 2: Shipping & Address -->
+          <div class="card">
+            <h3>Opsi Pengiriman</h3>
+            <div class="radio-cards" id="shippingOptions">
+              <label class="radio-card selected">
+                <input type="radio" name="shipping" value="gabung" checked />
+                <div class="radio-body">
+                  <div class="radio-top">
+                    <strong>Gabung Pesanan (Patungan Ongkir)</strong>
+                    <span class="price-tag">Rp5.000</span>
+                  </div>
+                  <p>Pesanan searah digabung dalam satu rute pengiriman terjadwal agar biaya kirim lebih ringan.</p>
+                </div>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="shipping" value="sameday" />
+                <div class="radio-body">
+                  <div class="radio-top">
+                    <strong>Kirim Hari Ini (Same Day)</strong>
+                    <span class="price-tag">Rp12.000</span>
+                  </div>
+                  <p>Langsung diproses dan diantar kurir lokal di hari yang sama.</p>
+                </div>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="shipping" value="pickup" />
+                <div class="radio-body">
+                  <div class="radio-top">
+                    <strong>Ambil di Drop Point Hub</strong>
+                    <span class="price-tag free">Gratis</span>
+                  </div>
+                  <p>Ambil langsung di titik kumpul terdekat (Keputih / Gebang / Mulyosari).</p>
+                </div>
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+              <label for="deliverySlot">Jadwal Pengiriman</label>
+              <select id="deliverySlot">
+                <option value="Besok Pagi (07.00 - 10.00 WIB)">Besok Pagi (07.00 - 10.00 WIB)</option>
+                <option value="Besok Sore (15.00 - 18.00 WIB)">Besok Sore (15.00 - 18.00 WIB)</option>
+                <option value="Hari Ini Sore (16.00 - 19.00 WIB)">Hari Ini Sore (16.00 - 19.00 WIB)</option>
+              </select>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-head-inline">
+              <h4>Alamat Pengiriman</h4>
+              <button type="button" class="btn-link small" id="addAddressBtn">+ Tambah Alamat</button>
+            </div>
+            <div class="address-box" id="selectedAddressBox"></div>
+          </div>
+
+          <!-- Column 3: Payment & Summary -->
+          <div class="card sticky-card">
+            <h3>Metode Pembayaran</h3>
+            <div class="radio-cards compact" id="paymentOptions">
+              <label class="radio-card selected">
+                <input type="radio" name="payment" value="QRIS" checked />
+                <div class="radio-body">
+                  <strong>QRIS Instan</strong>
+                  <p>Scan via BCA, Mandiri, GoPay, Dana, ShopeePay</p>
+                </div>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="payment" value="E-Wallet" />
+                <div class="radio-body">
+                  <strong>E-Wallet</strong>
+                  <p>GoPay, OVO, Dana, ShopeePay</p>
+                </div>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="payment" value="Transfer Bank" />
+                <div class="radio-body">
+                  <strong>Transfer Bank Virtual Account</strong>
+                  <p>BCA, BRI, BNI, Mandiri</p>
+                </div>
+              </label>
+
+              <label class="radio-card">
+                <input type="radio" name="payment" value="COD" />
+                <div class="radio-body">
+                  <strong>COD (Bayar di Tempat)</strong>
+                  <p>Tersedia untuk area Surabaya &amp; Malang</p>
+                </div>
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3>Ringkasan Pesanan</h3>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal Produk</span>
+                <span id="summarySubtotal">Rp0</span>
+              </div>
+              <div class="summary-row">
+                <span>Ongkos Kirim</span>
+                <span id="summaryShipping">Rp5.000</span>
+              </div>
+              <div class="summary-row">
+                <span>Biaya Layanan</span>
+                <span>Gratis</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total Bayar</span>
+                <strong id="summaryTotal">Rp0</strong>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-full btn-lg" id="payNowBtn">Bayar Sekarang</button>
+            <p class="checkout-note">Komisi platform 8% ditanggung secara transparan dalam sistem kemitraan tanpa biaya tersembunyi untuk pembeli.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PROFIL & TRACKING ORDER ==================== -->
+    <section class="view" id="view-profil">
+      <div class="container">
+        <div class="profile-layout">
+          <aside class="card profile-sidebar">
+            <div class="profile-header-box">
+              <div class="avatar-lg" id="profileAvatarLg">N</div>
+              <div>
+                <h3 id="profileDisplayName">Najma Fatimatuz</h3>
+                <span class="muted-text" id="profileUsername">@najma.umkm</span>
+                <span class="badge-green small" id="profileSegmentBadge">UMKM Kuliner</span>
+              </div>
+            </div>
+
+            <div class="profile-tabs">
+              <button class="profile-tab active" data-ptab="orders">Pesanan &amp; Tracking</button>
+              <button class="profile-tab" data-ptab="info">Profil &amp; Alamat</button>
+              <button class="profile-tab" data-ptab="impact">Dampak &amp; Keuangan</button>
+            </div>
+
+            <div class="divider"></div>
+            <button class="btn btn-outline btn-full" id="openAuthFromProfile">Ganti Akun / Daftar</button>
+          </aside>
+
+          <div class="profile-main">
+            <!-- Tab: Orders & Tracking -->
+            <div class="ptab-panel active" id="ptab-orders">
+              <div class="card-head-inline">
+                <div>
+                  <h2>Pesanan Saya &amp; Tracking Order</h2>
+                  <p class="muted-text">Pantau status pesanan dari konfirmasi stok petani hingga tiba di tempatmu.</p>
+                </div>
+              </div>
+              <div id="ordersListContainer" class="orders-list"></div>
+            </div>
+
+            <!-- Tab: Info & Address -->
+            <div class="ptab-panel" id="ptab-info">
+              <div class="card">
+                <h3>Informasi Pribadi</h3>
+                <form id="profileForm" class="stack-form">
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="profName">Nama Lengkap / Nama Usaha</label>
+                      <input type="text" id="profName" required />
+                    </div>
+                    <div class="field">
+                      <label for="profEmail">Email</label>
+                      <input type="email" id="profEmail" required />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="profPhone">No. WhatsApp</label>
+                      <input type="text" id="profPhone" required />
+                    </div>
+                    <div class="field">
+                      <label for="profType">Kategori Pengguna</label>
+                      <select id="profType">
+                        <option value="UMKM Kuliner">UMKM Kuliner</option>
+                        <option value="Mahasiswa / Anak Kos">Mahasiswa / Anak Kos</option>
+                        <option value="Rumah Tangga">Rumah Tangga</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="profAddress">Alamat Utama</label>
+                    <textarea id="profAddress" rows="2" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Tab: Impact & Finance -->
+            <div class="ptab-panel" id="ptab-impact">
+              <div class="kpi-grid three">
+                <div class="kpi-card">
+                  <span class="kpi-label">Total Belanja di ReHarvest</span>
+                  <strong class="kpi-value" id="userTotalSpent">Rp0</strong>
+                  <span class="kpi-sub">Dari seluruh transaksi selesai</span>
+                </div>
+                <div class="kpi-card highlight">
+                  <span class="kpi-label">Estimasi Penghematan</span>
+                  <strong class="kpi-value" id="userTotalSaved">Rp0</strong>
+                  <span class="kpi-sub">Dibanding harga pasar ritel</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Pangan Terselamatkan</span>
+                  <strong class="kpi-value" id="userFoodSaved">0 kg</strong>
+                  <span class="kpi-sub">Kontribusi kurangi food loss</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: DASHBOARD PENJUAL (PETANI) ==================== -->
+    <section class="view" id="view-seller">
+      <div class="container">
+        <div class="seller-banner">
+          <div>
+            <span class="eyebrow">Dashboard Petani &amp; Pemasok</span>
+            <h1>Kelompok Tani Jaya Makmur, Batu</h1>
+            <p>Kelola hasil panen nonstandar, konfirmasi pesanan masuk, dan tanggapi permintaan UMKM secara langsung.</p>
+          </div>
+          <button class="btn btn-primary" data-seller-tab="unggah">+ Unggah Produk Panen</button>
+        </div>
+
+        <!-- Seller Tab: Ringkasan -->
+        <div class="seller-panel active" id="seller-ringkasan">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Produk Aktif</span>
+              <strong class="kpi-value" id="kpiActiveProducts">0</strong>
+              <span class="kpi-sub">Tayang di katalog pembeli</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Pesanan Masuk</span>
+              <strong class="kpi-value" id="kpiIncomingOrders">0</strong>
+              <span class="kpi-sub">Perlu konfirmasi &amp; kirim</span>
+            </div>
+            <div class="kpi-card highlight">
+              <span class="kpi-label">Pendapatan Bersih</span>
+              <strong class="kpi-value" id="kpiSellerRevenue">Rp0</strong>
+              <span class="kpi-sub">Sudah dipotong komisi 8%</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Panen Terserap</span>
+              <strong class="kpi-value" id="kpiSellerKg">0 kg</strong>
+              <span class="kpi-sub">Hasil tani nonstandar terjual</span>
+            </div>
+          </div>
+
+          <div class="seller-overview-grid">
+            <div class="card">
+              <div class="card-head-inline">
+                <h3>Pesanan Terbaru Perlu Diproses</h3>
+                <button class="btn-link small" data-seller-tab="pesanan">Kelola semua &rarr;</button>
+              </div>
+              <div id="sellerOverviewOrders"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head-inline">
+                <h3>Permintaan UMKM Terbaru</h3>
+                <button class="btn-link small" data-seller-tab="permintaan">Lihat semua &rarr;</button>
+              </div>
+              <div id="sellerOverviewDemands"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seller Tab: Produk & Stok -->
+        <div class="seller-panel" id="seller-produk">
+          <div class="card">
+            <div class="card-head-inline">
+              <div>
+                <h3>Daftar Produk &amp; Kelola Stok</h3>
+                <p class="muted-text">Perubahan stok langsung tersinkron ke katalog pembeli.</p>
+              </div>
+              <button class="btn btn-primary" data-seller-tab="unggah">+ Tambah Produk</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Produk</th>
+                    <th>Kondisi Visual</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th>Daya Tahan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="sellerProductsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seller Tab: Unggah Panen -->
+        <div class="seller-panel" id="seller-unggah">
+          <div class="card form-card wide">
+            <h3>Unggah Hasil Panen Nonstandar</h3>
+            <p class="muted-text">Tuliskan kondisi produk secara jujur agar pembeli yakin dan transaksi berjalan lancar.</p>
+            <form id="addProductForm" class="stack-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="spName">Nama Produk</label>
+                  <input type="text" id="spName" placeholder="Contoh: Wortel Brastagi Mini 500 gr" required />
+                </div>
+                <div class="field">
+                  <label for="spCategory">Kategori</label>
+                  <select id="spCategory" required>
+                    <option value="sayur">Sayur</option>
+                    <option value="buah">Buah</option>
+                    <option value="bumbu">Bumbu &amp; Cabai</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row three">
+                <div class="field">
+                  <label for="spUnit">Satuan / Berat</label>
+                  <input type="text" id="spUnit" placeholder="Contoh: 500 gr atau 1 kg" value="500 gr" required />
+                </div>
+                <div class="field">
+                  <label for="spPrice">Harga Jual (Rp)</label>
+                  <input type="number" id="spPrice" min="1000" step="500" placeholder="6000" required />
+                </div>
+                <div class="field">
+                  <label for="spMarketPrice">Harga Pasar Normal (Rp)</label>
+                  <input type="number" id="spMarketPrice" min="1000" step="500" placeholder="10000" required />
+                </div>
+              </div>
+
+              <div class="form-row three">
+                <div class="field">
+                  <label for="spStock">Stok Tersedia</label>
+                  <input type="number" id="spStock" min="1" value="25" required />
+                </div>
+                <div class="field">
+                  <label for="spConditionTag">Label Kondisi Visual</label>
+                  <select id="spConditionTag" required>
+                    <option value="Ukuran Mini">Ukuran Mini</option>
+                    <option value="Bentuk Unik">Bentuk Unik</option>
+                    <option value="Surplus Panen">Surplus Panen</option>
+                    <option value="Bintik Alami">Bintik Alami</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="spShelfLife">Estimasi Daya Tahan</label>
+                  <input type="text" id="spShelfLife" value="4 sampai 6 hari di kulkas" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="spPhoto">Pilih Foto Aktual</label>
+                  <select id="spPhoto">
+                    <option value="img/prod-wortel.jpg">Foto Wortel Nonstandar</option>
+                    <option value="img/prod-tomat.jpg">Foto Tomat Campur</option>
+                    <option value="img/prod-kentang.jpg">Foto Kentang Kebun</option>
+                    <option value="img/prod-sawi.jpg">Foto Sawi Hijau Segar</option>
+                    <option value="img/prod-apel.jpg">Foto Apel Malang</option>
+                    <option value="img/prod-cabai.jpg">Foto Cabai Merah</option>
+                    <option value="img/prod-bawang.jpg">Foto Bawang Merah</option>
+                    <option value="img/prod-pisang.jpg">Foto Pisang Matang</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="spLocation">Lokasi Kebun</label>
+                  <select id="spLocation">
+                    <option value="Batu">Batu, Jawa Timur</option>
+                    <option value="Pujon">Pujon, Malang</option>
+                    <option value="Pasuruan">Pasuruan</option>
+                    <option value="Dieng">Dieng, Wonosobo</option>
+                    <option value="Lembang">Lembang, Bandung</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="spConditionDetail">Deskripsi Kondisi &amp; Kelayakan Konsumsi</label>
+                <textarea id="spConditionDetail" rows="3" placeholder="Jelaskan secara transparan bagian yang kurang sempurna secara visual, serta kualitas rasa dan kesegarannya." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg">Publikasikan ke Katalog</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Seller Tab: Pesanan Masuk -->
+        <div class="seller-panel" id="seller-pesanan">
+          <div class="card">
+            <h3>Pesanan Masuk</h3>
+            <p class="muted-text">Konfirmasi ketersediaan stok, kelompokkan rute pengiriman, dan kirim produk ke pembeli.</p>
+            <div id="sellerOrdersList" class="orders-list"></div>
+          </div>
+        </div>
+
+        <!-- Seller Tab: Permintaan UMKM -->
+        <div class="seller-panel" id="seller-permintaan">
+          <div class="card">
+            <h3>Permintaan Bahan Baku dari Pembeli &amp; UMKM</h3>
+            <p class="muted-text">Kirim penawaran langsung untuk menyerap hasil panen dalam jumlah besar.</p>
+            <div id="sellerDemandsList" class="match-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="img/logo.jpg" alt="Logo ReHarvest" />
+        <div>
+          <strong>ReHarvest</strong>
+          <p>Platform marketplace hasil tani nonstandar layak konsumsi. Menghubungkan petani lokal dengan anak kos, rumah tangga, dan UMKM kuliner.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Belanja</h4>
+          <button data-view="katalog">Katalog Produk</button>
+          <button data-view="bundles">Smart Cooking Bundles</button>
+          <button data-view="demand">Demand Request</button>
+        </div>
+        <div>
+          <h4>Kemitraan</h4>
+          <button id="footerSellerBtn">Dashboard Petani</button>
+          <button data-view="profil">Tracking Pesanan</button>
+          <button id="footerAuthBtn">Masuk / Daftar</button>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>ReHarvest Indonesia. Departemen Manajemen Bisnis ITS, Kelompok 6.</span>
+      <span>Transparan, hemat, dan minim limbah pangan.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: DETAIL PRODUK ==================== -->
+  <div class="modal-backdrop hidden" id="productModal">
+    <div class="modal-dialog product-modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeProductModal" aria-label="Tutup">&times;</button>
+      <div class="product-detail-grid" id="productDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOGIN / DAFTAR ==================== -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal-dialog auth-modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeAuthModal" aria-label="Tutup">&times;</button>
+      <div class="auth-header">
+        <img src="img/logo.jpg" alt="ReHarvest" class="auth-logo" />
+        <h2>Selamat Datang di ReHarvest</h2>
+        <p>Pilih peranmu untuk melanjutkan aktivitas di platform.</p>
+      </div>
+
+      <div class="auth-role-cards">
+        <button type="button" class="auth-role-card active" data-auth-role="buyer">
+          <strong>Konsumen / UMKM</strong>
+          <span>Belanja sayur &amp; buah segar dengan harga terjangkau</span>
+        </button>
+        <button type="button" class="auth-role-card" data-auth-role="seller">
+          <strong>Petani / Pemasok</strong>
+          <span>Jual hasil panen nonstandar langsung ke pembeli</span>
+        </button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Masuk</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Daftar</button>
+      </div>
+
+      <form id="authForm" class="stack-form">
+        <div class="field hidden" id="authNameField">
+          <label for="authName">Nama Lengkap / Nama Kelompok Tani</label>
+          <input type="text" id="authName" placeholder="Contoh: Warung Bu Sari" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" value="najma@reharvest.id" required />
+        </div>
+        <div class="field">
+          <label for="authPassword">Kata Sandi</label>
+          <input type="password" id="authPassword" value="reharvest2026" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="authSubmitBtn">Masuk sebagai Konsumen</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TAMBAH ALAMAT ==================== -->
+  <div class="modal-backdrop hidden" id="addressModal">
+    <div class="modal-dialog small-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeAddressModal" aria-label="Tutup">&times;</button>
+      <h3>Tambah Alamat Pengiriman</h3>
+      <form id="addressForm" class="stack-form">
+        <div class="field">
+          <label for="addrLabel">Label Alamat</label>
+          <input type="text" id="addrLabel" placeholder="Contoh: Kos Keputih / Warung Makan" required />
+        </div>
+        <div class="field">
+          <label for="addrReceiver">Nama Penerima</label>
+          <input type="text" id="addrReceiver" required />
+        </div>
+        <div class="field">
+          <label for="addrPhone">No. HP / WhatsApp</label>
+          <input type="text" id="addrPhone" placeholder="0812xxxxxxxx" required />
+        </div>
+        <div class="field">
+          <label for="addrFull">Alamat Lengkap</label>
+          <textarea id="addrFull" rows="3" placeholder="Jalan, nomor rumah/kos, kelurahan, kota" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Simpan Alamat</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
