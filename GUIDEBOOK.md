@@ -3,7 +3,8 @@
 > **Panen Lokal, Harga Akal.**  
 > Platform e-marketplace berbasis website untuk pemasaran hasil tani nonstandar (sayur dan buah) yang tetap layak konsumsi.
 
-- **Website Live (Publik):** https://mahdifarras.github.io/reharvest/
+- **Website Live (Publik):** 
+https://reharvest-id.netlify.app/
 - **Repository GitHub:** https://github.com/MahdiFarras/reharvest
 - **Kelompok 6, Departemen Manajemen Bisnis ITS**
 
