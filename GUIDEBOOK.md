@@ -14,7 +14,7 @@ https://reharvest-id.netlify.app/
 
 Website ReHarvest di-hosting menggunakan **GitHub Pages** langsung dari branch `main`, sehingga siapa pun (dosen, penguji, rekan kelompok, atau responden uji coba) dapat membuka dan mencoba seluruh fitur langsung dari HP maupun laptop tanpa perlu instalasi apa pun:
 
-1. Buka link: **https://mahdifarras.github.io/reharvest/**
+1. Buka link: *https://reharvest-id.netlify.app/*
 2. Semua perubahan selama sesi uji coba (tambah ke keranjang, buat pesanan, unggah produk petani, ubah stok, kirim demand request, tambah ulasan) tersimpan otomatis di memori browser pengguna (`localStorage`).
 3. Website juga tetap bisa dijalankan secara lokal dengan membuka file `index.html` langsung di browser.
 
