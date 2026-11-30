@@ -60,7 +60,7 @@
       sort: "featured",
       bundleCat: "semua"
     },
-    shippingMethod: "gabung",
+    shippingMethod: "keliling",
     paymentMethod: "QRIS",
     deliverySlot: "Besok Pagi (07.00 - 10.00 WIB)"
   };
@@ -115,12 +115,14 @@
   }
 
   function getShippingCost() {
+    if (state.shippingMethod === "keliling") return 3000;
     if (state.shippingMethod === "gabung") return 5000;
     if (state.shippingMethod === "sameday") return 12000;
     return 0;
   }
 
   function getShippingLabel() {
+    if (state.shippingMethod === "keliling") return "Antar via Tukang Sayur Keliling (Pak Slamet)";
     if (state.shippingMethod === "gabung") return "Gabung Pesanan (Patungan Ongkir)";
     if (state.shippingMethod === "sameday") return "Kirim Hari Ini (Same Day)";
     return "Ambil di Drop Point Hub";

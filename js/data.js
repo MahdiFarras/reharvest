@@ -77,7 +77,7 @@ const INITIAL_PRODUCTS = [
     price: 5500,
     marketPrice: 9500,
     stock: 18,
-    seller: "Kebun Organik Sumber Brantas",
+    seller: "Mitra Tukang Sayur Keliling Pak Slamet",
     location: "Batu",
     harvestedAt: "Panen subuh ini",
     freshOrder: 1,
@@ -291,8 +291,8 @@ const INITIAL_ORDERS = [
 
 const ORDER_STEPS = [
   "Pesanan Diterima",
-  "Stok Dikonfirmasi Petani",
-  "Rute Pengiriman Digabung",
-  "Dalam Pengiriman",
+  "Stok Dikonfirmasi Mitra",
+  "Dijemput Tukang Sayur Keliling",
+  "Dalam Pengantaran ke Alamat",
   "Produk Diterima"
 ];
