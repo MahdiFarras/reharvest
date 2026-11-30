@@ -176,11 +176,12 @@ button {
 }
 
 .role-btn {
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--muted);
+  white-space: nowrap;
   transition: all 0.18s;
 }
 
@@ -1650,6 +1651,104 @@ main {
 .seller-banner .eyebrow {
   background: rgba(255, 255, 255, 0.16);
   color: #eaf7d6;
+  margin-bottom: 0;
+}
+
+.seller-mode-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.seller-type-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.seller-type-btn {
+  padding: 4px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+  transition: all 0.16s;
+}
+
+.seller-type-btn.active {
+  background: #ffffff;
+  color: var(--green-dark);
+}
+
+.auth-subrole {
+  margin-bottom: 14px;
+}
+
+.subrole-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.seller-pick-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.seller-pick-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  transition: border-color 0.16s, background 0.16s, transform 0.12s;
+}
+
+.seller-pick-card:hover {
+  border-color: var(--green);
+  background: var(--surface-soft);
+  transform: translateY(-1px);
+}
+
+.seller-pick-card strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.seller-pick-card span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.seller-pick-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.seller-pick-icon.warm {
+  background: var(--warm);
 }
 
 .seller-banner h1 {

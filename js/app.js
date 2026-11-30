@@ -3,6 +3,7 @@
 
   const defaultState = {
     role: "buyer",
+    sellerType: "petani",
     view: "beranda",
     sellerTab: "ringkasan",
     profileTab: "orders",
@@ -134,6 +135,33 @@
   }
 
   // ==================== NAVIGATION & ROLE ====================
+  function setSellerType(type, switchDefaultTab = false) {
+    state.sellerType = type === "mlijo" ? "mlijo" : "petani";
+    const isMlijo = state.sellerType === "mlijo";
+
+    const petaniBtn = document.getElementById("sellerTypePetaniBtn");
+    const mlijoBtn = document.getElementById("sellerTypeMlijoBtn");
+    if (petaniBtn) petaniBtn.classList.toggle("active", !isMlijo);
+    if (mlijoBtn) mlijoBtn.classList.toggle("active", isMlijo);
+
+    const eyebrow = document.getElementById("sellerModeEyebrow");
+    const title = document.getElementById("sellerBannerTitle");
+    const desc = document.getElementById("sellerBannerDesc");
+
+    if (isMlijo) {
+      if (eyebrow) eyebrow.textContent = "Dashboard Penjual: Mode Mlijo";
+      if (title) title.textContent = "Mitra Mlijo Pak Slamet (Keputih & Area ITS)";
+      if (desc) desc.textContent = "Atur status siap antar, kelola stok sayur gerobak/motor, dan terima pengantaran lokal dari petani ke pembeli.";
+      if (switchDefaultTab) setSellerTab("mlijo");
+    } else {
+      if (eyebrow) eyebrow.textContent = "Dashboard Penjual: Mode Petani";
+      if (title) title.textContent = "Kelompok Tani Jaya Makmur, Batu";
+      if (desc) desc.textContent = "Kelola hasil panen nonstandar, konfirmasi pesanan masuk, dan tugaskan kurir mlijo keliling untuk antar ke pembeli.";
+      if (switchDefaultTab) setSellerTab("ringkasan");
+    }
+    saveState();
+  }
+
   function setRole(role) {
     state.role = role;
     const buyerNav = document.getElementById("buyerNav");
@@ -148,6 +176,7 @@
       sellerNav.classList.remove("hidden");
       cartBtn.classList.add("hidden");
       setView("seller");
+      setSellerType(state.sellerType || "petani", false);
       setSellerTab(state.sellerTab || "ringkasan");
     } else {
       sellerNav.classList.add("hidden");
@@ -924,8 +953,38 @@
     // Role switch
     const roleBtn = e.target.closest("[data-role]");
     if (roleBtn) {
-      setRole(roleBtn.dataset.role);
-      showToast(roleBtn.dataset.role === "seller" ? "Masuk ke Dashboard Penjual (Petani & Mlijo)" : "Beralih ke mode Pembeli");
+      if (roleBtn.dataset.role === "seller" && state.role !== "seller") {
+        document.getElementById("sellerPickerModal").classList.remove("hidden");
+        return;
+      }
+      if (roleBtn.dataset.role === "buyer" && state.role !== "buyer") {
+        setRole("buyer");
+        showToast("Beralih ke mode Pembeli");
+      }
+      return;
+    }
+
+    // Enter Seller Dashboard as Petani or Mlijo from picker modal
+    const enterSellerType = e.target.closest("[data-enter-seller-type]");
+    if (enterSellerType) {
+      const picked = enterSellerType.dataset.enterSellerType;
+      document.getElementById("sellerPickerModal").classList.add("hidden");
+      state.sellerType = picked;
+      state.sellerTab = picked === "mlijo" ? "mlijo" : "ringkasan";
+      setRole("seller");
+      showToast(picked === "mlijo" ? "Masuk sebagai Penjual (Mlijo)" : "Masuk sebagai Penjual (Petani)");
+      return;
+    }
+
+    // Inline Seller Type Switcher inside Dashboard Penjual banner
+    const inlineSellerType = e.target.closest("[data-seller-type]");
+    if (inlineSellerType) {
+      setSellerType(inlineSellerType.dataset.sellerType, true);
+      showToast(
+        inlineSellerType.dataset.sellerType === "mlijo"
+          ? "Beralih ke mode Mlijo (Tukang Sayur Keliling)"
+          : "Beralih ke mode Petani"
+      );
       return;
     }
 
@@ -1172,6 +1231,16 @@
     if (authRoleCard) {
       document.querySelectorAll("[data-auth-role]").forEach((b) => b.classList.remove("active"));
       authRoleCard.classList.add("active");
+      document
+        .getElementById("authSellerSubrole")
+        .classList.toggle("hidden", authRoleCard.dataset.authRole !== "seller");
+      updateAuthButtonLabel();
+      return;
+    }
+    const authSellerTypeBtn = e.target.closest("[data-auth-seller-type]");
+    if (authSellerTypeBtn) {
+      document.querySelectorAll("[data-auth-seller-type]").forEach((b) => b.classList.remove("active"));
+      authSellerTypeBtn.classList.add("active");
       updateAuthButtonLabel();
       return;
     }
@@ -1429,8 +1498,15 @@
   function updateAuthButtonLabel() {
     const activeRole = document.querySelector("[data-auth-role].active")?.dataset.authRole || "buyer";
     const activeMode = document.querySelector("[data-auth-mode].active")?.dataset.authMode || "login";
+    const activeSellerType =
+      document.querySelector("[data-auth-seller-type].active")?.dataset.authSellerType || "petani";
     const verb = activeMode === "login" ? "Masuk" : "Daftar";
-    const roleText = activeRole === "seller" ? "Penjual (Petani & Mlijo)" : "Pembeli";
+    const roleText =
+      activeRole === "seller"
+        ? activeSellerType === "mlijo"
+          ? "Penjual (Mlijo)"
+          : "Penjual (Petani)"
+        : "Pembeli";
     document.getElementById("authSubmitBtn").textContent = `${verb} sebagai ${roleText}`;
   }
 
@@ -1447,8 +1523,15 @@
   });
   document.getElementById("openAuthFromProfile").addEventListener("click", openAuthModal);
   document.getElementById("footerAuthBtn").addEventListener("click", openAuthModal);
-  document.getElementById("footerSellerBtn").addEventListener("click", () => setRole("seller"));
-  document.getElementById("ctaSwitchSeller").addEventListener("click", () => setRole("seller"));
+  document.getElementById("footerSellerBtn").addEventListener("click", () => {
+    document.getElementById("sellerPickerModal").classList.remove("hidden");
+  });
+  document.getElementById("ctaSwitchSeller").addEventListener("click", () => {
+    document.getElementById("sellerPickerModal").classList.remove("hidden");
+  });
+  document.getElementById("closeSellerPickerModal").addEventListener("click", () => {
+    document.getElementById("sellerPickerModal").classList.add("hidden");
+  });
   document.getElementById("closeAuthModal").addEventListener("click", () => {
     document.getElementById("authModal").classList.add("hidden");
   });
@@ -1457,6 +1540,8 @@
     e.preventDefault();
     const activeRole = document.querySelector("[data-auth-role].active")?.dataset.authRole || "buyer";
     const activeMode = document.querySelector("[data-auth-mode].active")?.dataset.authMode || "login";
+    const activeSellerType =
+      document.querySelector("[data-auth-seller-type].active")?.dataset.authSellerType || "petani";
     const nameVal = document.getElementById("authName").value.trim();
     const emailVal = document.getElementById("authEmail").value.trim();
 
@@ -1466,6 +1551,10 @@
     }
     state.user.email = emailVal;
     state.user.loggedIn = true;
+    if (activeRole === "seller") {
+      state.sellerType = activeSellerType;
+      state.sellerTab = activeSellerType === "mlijo" ? "mlijo" : "ringkasan";
+    }
     saveState();
 
     document.getElementById("authModal").classList.add("hidden");

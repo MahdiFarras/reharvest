@@ -40,7 +40,7 @@
       <div class="nav-actions">
         <div class="role-switch" role="group" aria-label="Pilih Peran">
           <button class="role-btn active" id="roleBuyerBtn" data-role="buyer">Pembeli</button>
-          <button class="role-btn" id="roleSellerBtn" data-role="seller">Penjual (Petani &amp; Mlijo)</button>
+          <button class="role-btn" id="roleSellerBtn" data-role="seller">Penjual</button>
         </div>
 
         <button class="icon-btn cart-trigger" id="cartBtn" data-view="checkout" title="Keranjang Belanja">
@@ -635,9 +635,15 @@
       <div class="container">
         <div class="seller-banner">
           <div>
-            <span class="eyebrow">Dashboard Penjual (Petani &amp; Mlijo)</span>
-            <h1>Kelompok Tani Jaya Makmur &amp; Mitra Mlijo Keliling</h1>
-            <p>Kelola hasil panen nonstandar, konfirmasi pesanan masuk, dan atur pengantaran lewat kurir mlijo keliling ke area pembeli.</p>
+            <div class="seller-mode-bar">
+              <span class="eyebrow" id="sellerModeEyebrow">Dashboard Penjual</span>
+              <div class="seller-type-switch" role="group" aria-label="Jenis Penjual">
+                <button type="button" class="seller-type-btn active" id="sellerTypePetaniBtn" data-seller-type="petani">Petani</button>
+                <button type="button" class="seller-type-btn" id="sellerTypeMlijoBtn" data-seller-type="mlijo">Mlijo</button>
+              </div>
+            </div>
+            <h1 id="sellerBannerTitle">Kelompok Tani Jaya Makmur, Batu</h1>
+            <p id="sellerBannerDesc">Kelola hasil panen nonstandar, konfirmasi pesanan masuk, dan atur pengantaran lewat kurir mlijo keliling ke area pembeli.</p>
           </div>
           <button class="btn btn-primary" data-seller-tab="unggah">+ Unggah Produk Panen</button>
         </div>
@@ -896,9 +902,17 @@
           <span>Belanja sayur &amp; buah segar untuk anak kos, rumah tangga, atau UMKM</span>
         </button>
         <button type="button" class="auth-role-card" data-auth-role="seller">
-          <strong>Penjual (Petani &amp; Mlijo)</strong>
-          <span>Jual hasil panen nonstandar atau antar pesanan sebagai kurir mlijo</span>
+          <strong>Penjual</strong>
+          <span>Jual hasil panen nonstandar atau ikut antar pesanan sebagai mitra</span>
         </button>
+      </div>
+
+      <div class="auth-subrole hidden" id="authSellerSubrole">
+        <span class="subrole-label">Pilih jenis penjual:</span>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-seller-type="petani">Petani</button>
+          <button type="button" class="auth-tab" data-auth-seller-type="mlijo">Mlijo (Sayur Keliling)</button>
+        </div>
       </div>
 
       <div class="auth-tabs">
@@ -948,6 +962,36 @@
         </div>
         <button type="submit" class="btn btn-primary btn-full">Simpan Alamat</button>
       </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PILIH JENIS PENJUAL (PETANI / MLIJO) ==================== -->
+  <div class="modal-backdrop hidden" id="sellerPickerModal">
+    <div class="modal-dialog auth-modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeSellerPickerModal" aria-label="Tutup">&times;</button>
+      <div class="auth-header">
+        <img src="img/logo.jpg" alt="ReHarvest" class="auth-logo" />
+        <h2>Masuk sebagai Penjual</h2>
+        <p>Pilih peran penjual yang ingin kamu gunakan sekarang.</p>
+      </div>
+
+      <div class="seller-pick-stack">
+        <button type="button" class="seller-pick-card" data-enter-seller-type="petani">
+          <div class="seller-pick-icon">P</div>
+          <div>
+            <strong>Petani / Kelompok Tani</strong>
+            <span>Unggah hasil panen nonstandar, atur stok kebun, dan terima permintaan UMKM.</span>
+          </div>
+        </button>
+
+        <button type="button" class="seller-pick-card" data-enter-seller-type="mlijo">
+          <div class="seller-pick-icon warm">M</div>
+          <div>
+            <strong>Mlijo (Tukang Sayur Keliling)</strong>
+            <span>Jual sayur keliling, atur status siap antar, dan jadi kurir pengantaran lokal.</span>
+          </div>
+        </button>
+      </div>
     </div>
   </div>
 
