@@ -33,13 +33,14 @@
         <button class="nav-link" data-seller-tab="produk">Produk &amp; Stok</button>
         <button class="nav-link" data-seller-tab="unggah">Unggah Panen</button>
         <button class="nav-link" data-seller-tab="pesanan">Pesanan Masuk <span class="pill-count" id="sellerOrderCount">0</span></button>
+        <button class="nav-link" data-seller-tab="mlijo">Kurir Mlijo</button>
         <button class="nav-link" data-seller-tab="permintaan">Permintaan UMKM</button>
       </nav>
 
       <div class="nav-actions">
         <div class="role-switch" role="group" aria-label="Pilih Peran">
           <button class="role-btn active" id="roleBuyerBtn" data-role="buyer">Pembeli</button>
-          <button class="role-btn" id="roleSellerBtn" data-role="seller">Petani</button>
+          <button class="role-btn" id="roleSellerBtn" data-role="seller">Penjual (Petani &amp; Mlijo)</button>
         </div>
 
         <button class="icon-btn cart-trigger" id="cartBtn" data-view="checkout" title="Keranjang Belanja">
@@ -72,20 +73,20 @@
         <!-- Hero Banner -->
         <div class="hero-card">
           <div class="hero-content">
-            <span class="eyebrow">Langsung dari Kebun Jawa Timur &amp; Jawa Barat</span>
-            <h1>Bersama wujudkan pangan lokal yang lebih baik.</h1>
-            <p class="hero-lead">Sayur dan buah segar yang tidak lolos standar ritel, tetap bernutrisi penuh dengan harga sampai 45% lebih hemat untuk anak kos, rumah tangga, dan UMKM kuliner.</p>
+            <span class="eyebrow">Kolaborasi Petani Lokal &amp; Mlijo (Tukang Sayur Keliling)</span>
+            <h1>Bersama petani dan mlijo wujudkan pangan lokal yang lebih baik.</h1>
+            <p class="hero-lead">Sayur dan buah nonstandar segar langsung dari kebun petani, diantar cepat oleh mitra mlijo keliling ke area kos, rumah tangga, dan dapur UMKM dengan harga sampai 45% lebih hemat.</p>
 
             <form class="hero-search" id="heroSearchForm">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="heroSearchInput" placeholder="Cari wortel, tomat, petani Batu, atau paket sop..." autocomplete="off" />
+              <input type="text" id="heroSearchInput" placeholder="Cari wortel, tomat, mlijo Keputih, atau paket sop..." autocomplete="off" />
               <button type="submit" class="btn btn-primary">Cari</button>
             </form>
 
             <div class="hero-quick-tags">
               <span>Populer hari ini:</span>
               <button type="button" class="chip-link" data-quick-search="Wortel">Wortel Mini</button>
-              <button type="button" class="chip-link" data-quick-search="Tomat">Tomat Surplus</button>
+              <button type="button" class="chip-link" data-quick-search="Mlijo">Stok Mlijo</button>
               <button type="button" class="chip-link" data-quick-search="Apel">Apel Malang</button>
               <button type="button" class="chip-link" data-view="bundles">Paket Sop Rp15rb</button>
             </div>
@@ -130,7 +131,7 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
             </div>
             <div>
-              <strong>Kurir Tukang Sayur Keliling</strong>
+              <strong>Kurir Mlijo Keliling</strong>
               <span>Antar sekalian rute pagi mulai Rp3.000</span>
             </div>
           </div>
@@ -139,8 +140,8 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <div>
-              <strong>Petani &amp; Tukang Sayur Mitra</strong>
-              <span>24 kelompok tani + 35 tukang sayur keliling</span>
+              <strong>Mitra Petani &amp; Mlijo</strong>
+              <span>24 kelompok tani &amp; 35 mlijo keliling</span>
             </div>
           </div>
         </div>
@@ -165,16 +166,26 @@
         </div>
         <div class="bundle-grid" id="homeBundleGrid"></div>
 
+        <!-- Mitra Mlijo (Tukang Sayur Keliling) Section -->
+        <div class="section-header spaced">
+          <div>
+            <h2>Mitra Mlijo Keliling (Kurir &amp; Penjual Lokal)</h2>
+            <p>Pesan dari petani atau langsung titip antar lewat mlijo yang melintas di area kos dan komplekmu.</p>
+          </div>
+          <button class="btn-link" data-view="checkout">Pilih Kurir Mlijo di Checkout &rarr;</button>
+        </div>
+        <div class="mlijo-grid" id="homeMlijoGrid"></div>
+
         <!-- UMKM Demand Request Banner -->
         <div class="cta-banner">
           <div class="cta-banner-text">
-            <span class="badge-warm">Khusus UMKM Kuliner &amp; Katering</span>
+            <span class="badge-warm">Khusus UMKM Kuliner, Petani &amp; Mlijo</span>
             <h3>Butuh pasokan sayur rutin sesuai budget dapur?</h3>
-            <p>Tulis jenis komoditas, jumlah kilogram, dan anggaranmu di Demand Request. Petani lokal terdekat akan langsung mengirimkan penawaran terbaik.</p>
+            <p>Tulis jenis komoditas, jumlah kilogram, dan anggaranmu di Demand Request. Petani lokal dan mlijo mitra terdekat akan langsung mengirimkan penawaran terbaik.</p>
           </div>
           <div class="cta-banner-actions">
             <button class="btn btn-primary btn-lg" data-view="demand">Buat Demand Request</button>
-            <button class="btn btn-outline-light" id="ctaSwitchSeller">Daftar Jadi Petani Mitra</button>
+            <button class="btn btn-outline-light" id="ctaSwitchSeller">Gabung Jadi Penjual (Petani &amp; Mlijo)</button>
           </div>
         </div>
       </div>
@@ -388,10 +399,10 @@
                 <input type="radio" name="shipping" value="keliling" checked />
                 <div class="radio-body">
                   <div class="radio-top">
-                    <strong>Antar via Tukang Sayur Keliling</strong>
+                    <strong>Antar via Mlijo (Tukang Sayur Keliling)</strong>
                     <span class="price-tag">Rp3.000</span>
                   </div>
-                  <p>Diantar langsung oleh mitra tukang sayur keliling (gerobak/motor) yang melintasi area kos dan komplekmu.</p>
+                  <p>Diantar langsung oleh mitra mlijo (gerobak/motor) yang melintasi area kos dan komplekmu seperti ojek lokal.</p>
                 </div>
               </label>
 
@@ -431,7 +442,12 @@
 
             <div class="divider"></div>
 
-            <div class="field">
+            <div class="field" id="mlijoPickerWrap">
+              <label for="mlijoCourierSelect">Pilih Mitra Mlijo Pengantar</label>
+              <select id="mlijoCourierSelect"></select>
+            </div>
+
+            <div class="field" style="margin-top:12px;">
               <label for="deliverySlot">Jadwal Pengiriman</label>
               <select id="deliverySlot">
                 <option value="Besok Pagi (07.00 - 10.00 WIB)">Besok Pagi (07.00 - 10.00 WIB)</option>
@@ -619,9 +635,9 @@
       <div class="container">
         <div class="seller-banner">
           <div>
-            <span class="eyebrow">Dashboard Mitra Petani &amp; Tukang Sayur Keliling</span>
-            <h1>Kelompok Tani Jaya Makmur &amp; Mitra Sayur Keliling</h1>
-            <p>Kelola hasil panen nonstandar, konfirmasi pesanan masuk, dan tugaskan kurir tukang sayur keliling untuk antar ke area pembeli.</p>
+            <span class="eyebrow">Dashboard Penjual (Petani &amp; Mlijo)</span>
+            <h1>Kelompok Tani Jaya Makmur &amp; Mitra Mlijo Keliling</h1>
+            <p>Kelola hasil panen nonstandar, konfirmasi pesanan masuk, dan atur pengantaran lewat kurir mlijo keliling ke area pembeli.</p>
           </div>
           <button class="btn btn-primary" data-seller-tab="unggah">+ Unggah Produk Panen</button>
         </div>
@@ -799,6 +815,20 @@
           </div>
         </div>
 
+        <!-- Seller Tab: Kurir Mlijo -->
+        <div class="seller-panel" id="seller-mlijo">
+          <div class="card">
+            <div class="card-head-inline">
+              <div>
+                <h3>Jaringan Kurir Mlijo (Tukang Sayur Keliling)</h3>
+                <p class="muted-text">Pantau status mitra mlijo yang siap jemput panen dan antar pesanan ke area pembeli.</p>
+              </div>
+              <span class="badge-green">Aktif Hari Ini</span>
+            </div>
+            <div class="mlijo-grid" id="sellerMlijoGrid"></div>
+          </div>
+        </div>
+
         <!-- Seller Tab: Permintaan UMKM -->
         <div class="seller-panel" id="seller-permintaan">
           <div class="card">
@@ -818,7 +848,7 @@
         <img src="img/logo.jpg" alt="Logo ReHarvest" />
         <div>
           <strong>ReHarvest</strong>
-          <p>Platform marketplace hasil tani nonstandar layak konsumsi. Menghubungkan petani lokal dengan anak kos, rumah tangga, dan UMKM kuliner.</p>
+          <p>Platform marketplace hasil tani nonstandar layak konsumsi. Menghubungkan petani lokal dan mlijo (tukang sayur keliling) dengan anak kos, rumah tangga, dan UMKM kuliner.</p>
         </div>
       </div>
       <div class="footer-links">
@@ -830,7 +860,7 @@
         </div>
         <div>
           <h4>Kemitraan</h4>
-          <button id="footerSellerBtn">Dashboard Petani</button>
+          <button id="footerSellerBtn">Dashboard Penjual (Petani &amp; Mlijo)</button>
           <button data-view="profil">Tracking Pesanan</button>
           <button id="footerAuthBtn">Masuk / Daftar</button>
         </div>
@@ -862,12 +892,12 @@
 
       <div class="auth-role-cards">
         <button type="button" class="auth-role-card active" data-auth-role="buyer">
-          <strong>Konsumen / UMKM</strong>
-          <span>Belanja sayur &amp; buah segar dengan harga terjangkau</span>
+          <strong>Pembeli</strong>
+          <span>Belanja sayur &amp; buah segar untuk anak kos, rumah tangga, atau UMKM</span>
         </button>
         <button type="button" class="auth-role-card" data-auth-role="seller">
-          <strong>Petani / Pemasok</strong>
-          <span>Jual hasil panen nonstandar langsung ke pembeli</span>
+          <strong>Penjual (Petani &amp; Mlijo)</strong>
+          <span>Jual hasil panen nonstandar atau antar pesanan sebagai kurir mlijo</span>
         </button>
       </div>
 

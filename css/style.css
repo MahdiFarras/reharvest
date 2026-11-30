@@ -927,6 +927,75 @@ main {
   border-top: 1px solid var(--border);
 }
 
+/* ==================== MLIJO CARDS ==================== */
+.mlijo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.mlijo-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+
+.mlijo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: #c5d4b6;
+}
+
+.mlijo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mlijo-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mlijo-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mlijo-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.mlijo-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 /* ==================== CTA BANNER ==================== */
 .cta-banner {
   margin-top: 48px;
@@ -2065,6 +2134,7 @@ main {
     grid-template-columns: repeat(2, 1fr);
   }
   .bundle-grid,
+  .mlijo-grid,
   .demand-layout,
   .checkout-grid,
   .profile-layout,

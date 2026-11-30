@@ -61,6 +61,8 @@
       bundleCat: "semua"
     },
     shippingMethod: "keliling",
+    selectedMlijoId: "ml-1",
+    mlijoList: structuredClone(INITIAL_MLIJO),
     paymentMethod: "QRIS",
     deliverySlot: "Besok Pagi (07.00 - 10.00 WIB)"
   };
@@ -122,7 +124,10 @@
   }
 
   function getShippingLabel() {
-    if (state.shippingMethod === "keliling") return "Antar via Tukang Sayur Keliling (Pak Slamet)";
+    if (state.shippingMethod === "keliling") {
+      const m = (state.mlijoList || INITIAL_MLIJO).find((x) => x.id === state.selectedMlijoId) || INITIAL_MLIJO[0];
+      return `Antar via Mlijo (${m.name}, ${m.area})`;
+    }
     if (state.shippingMethod === "gabung") return "Gabung Pesanan (Patungan Ongkir)";
     if (state.shippingMethod === "sameday") return "Kirim Hari Ini (Same Day)";
     return "Ambil di Drop Point Hub";
@@ -204,6 +209,7 @@
         <button class="nav-link ${state.sellerTab === "produk" ? "active" : ""}" data-seller-tab="produk">Produk &amp; Stok</button>
         <button class="nav-link ${state.sellerTab === "unggah" ? "active" : ""}" data-seller-tab="unggah">Unggah Panen</button>
         <button class="nav-link ${state.sellerTab === "pesanan" ? "active" : ""}" data-seller-tab="pesanan">Pesanan Masuk</button>
+        <button class="nav-link ${state.sellerTab === "mlijo" ? "active" : ""}" data-seller-tab="mlijo">Kurir Mlijo</button>
         <button class="nav-link ${state.sellerTab === "permintaan" ? "active" : ""}" data-seller-tab="permintaan">Permintaan UMKM</button>
       `;
     } else {
@@ -316,6 +322,45 @@
     `;
   }
 
+  function mlijoCardHTML(m, mode = "buyer") {
+    const initials = m.name
+      .split(" ")
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+    const isSelected = state.selectedMlijoId === m.id;
+    return `
+      <article class="mlijo-card">
+        <div class="mlijo-top">
+          <div class="mlijo-identity">
+            <div class="mlijo-avatar">${initials}</div>
+            <div>
+              <strong>${m.name}</strong>
+              <div class="muted-text" style="font-size:0.78rem;">${m.vehicle}</div>
+            </div>
+          </div>
+          <span class="${m.status === "Siap Antar" ? "badge-green" : "badge-warm"}">${m.status}</span>
+        </div>
+        <div class="mlijo-meta">
+          <span><strong>Area Rute:</strong> ${m.area}</span>
+          <span><strong>Jadwal:</strong> ${m.schedule}</span>
+          <span><strong>Rating:</strong> ★ ${m.rating} (${m.ordersDone} pengantaran)</span>
+        </div>
+        <div class="mlijo-foot">
+          <strong>${formatRp(m.fee)} / antar</strong>
+          ${
+            mode === "buyer"
+              ? `<button class="btn ${isSelected ? "btn-soft" : "btn-primary"} btn-sm" data-pick-mlijo="${m.id}">
+                  ${isSelected ? "Dipilih sebagai Kurir" : "Pilih Kurir Ini"}
+                </button>`
+              : `<button class="btn btn-soft btn-sm" data-toggle-mlijo="${m.id}">Ubah Status</button>`
+          }
+        </div>
+      </article>
+    `;
+  }
+
   // ==================== RENDER: BERANDA ====================
   function renderHome() {
     const extraKg = state.orders.reduce((s, o) => s + (o.totalKg || 0), 0);
@@ -326,6 +371,9 @@
 
     const homeBundles = state.bundles.slice(0, 3);
     document.getElementById("homeBundleGrid").innerHTML = homeBundles.map(bundleCardHTML).join("");
+
+    const mlijoList = state.mlijoList || INITIAL_MLIJO;
+    document.getElementById("homeMlijoGrid").innerHTML = mlijoList.map((m) => mlijoCardHTML(m, "buyer")).join("");
   }
 
   // ==================== RENDER: KATALOG ====================
@@ -610,6 +658,19 @@
       <span class="muted-text">${addr.phone}</span><br />
       <span>${addr.full}</span>
     `;
+
+    // Mlijo courier picker visibility & options
+    const mlijoWrap = document.getElementById("mlijoPickerWrap");
+    const mlijoSelect = document.getElementById("mlijoCourierSelect");
+    const mlijoList = state.mlijoList || INITIAL_MLIJO;
+    if (mlijoWrap && mlijoSelect) {
+      mlijoWrap.classList.toggle("hidden", state.shippingMethod !== "keliling");
+      mlijoSelect.innerHTML = mlijoList
+        .map(
+          (m) => `<option value="${m.id}" ${m.id === state.selectedMlijoId ? "selected" : ""}>${m.name} (${m.area}) - ${m.status}</option>`
+        )
+        .join("");
+    }
   }
 
   // ==================== RENDER: PROFIL & TRACKING ====================
@@ -803,6 +864,13 @@
       )
       .join("");
 
+    // Seller Mlijo Grid
+    const sellerMlijoGrid = document.getElementById("sellerMlijoGrid");
+    if (sellerMlijoGrid) {
+      const mlijoList = state.mlijoList || INITIAL_MLIJO;
+      sellerMlijoGrid.innerHTML = mlijoList.map((m) => mlijoCardHTML(m, "seller")).join("");
+    }
+
     // Seller Demands Full List
     document.getElementById("sellerDemandsList").innerHTML = state.demands
       .map(
@@ -857,7 +925,34 @@
     const roleBtn = e.target.closest("[data-role]");
     if (roleBtn) {
       setRole(roleBtn.dataset.role);
-      showToast(roleBtn.dataset.role === "seller" ? "Masuk ke Dashboard Petani & Pemasok" : "Beralih ke mode Pembeli");
+      showToast(roleBtn.dataset.role === "seller" ? "Masuk ke Dashboard Penjual (Petani & Mlijo)" : "Beralih ke mode Pembeli");
+      return;
+    }
+
+    // Pick Mlijo courier from homepage
+    const pickMlijo = e.target.closest("[data-pick-mlijo]");
+    if (pickMlijo) {
+      state.selectedMlijoId = pickMlijo.dataset.pickMlijo;
+      state.shippingMethod = "keliling";
+      saveState();
+      renderAll();
+      const chosen = (state.mlijoList || INITIAL_MLIJO).find((m) => m.id === state.selectedMlijoId);
+      showToast(`Kurir Mlijo ${chosen ? chosen.name : ""} dipilih untuk pengantaranmu`);
+      return;
+    }
+
+    // Toggle Mlijo availability status from seller dashboard
+    const toggleMlijo = e.target.closest("[data-toggle-mlijo]");
+    if (toggleMlijo) {
+      const list = state.mlijoList || INITIAL_MLIJO;
+      const target = list.find((m) => m.id === toggleMlijo.dataset.toggleMlijo);
+      if (target) {
+        target.status = target.status === "Siap Antar" ? "Sedang Keliling" : "Siap Antar";
+        state.mlijoList = list;
+        saveState();
+        renderAll();
+        showToast(`Status Mlijo ${target.name}: ${target.status}`);
+      }
       return;
     }
 
@@ -1143,6 +1238,12 @@
     saveState();
   });
 
+  document.getElementById("mlijoCourierSelect").addEventListener("change", (e) => {
+    state.selectedMlijoId = e.target.value;
+    saveState();
+    renderHome();
+  });
+
   // Pay Now / Create Order
   document.getElementById("payNowBtn").addEventListener("click", () => {
     if (state.cart.length === 0) return;
@@ -1329,7 +1430,7 @@
     const activeRole = document.querySelector("[data-auth-role].active")?.dataset.authRole || "buyer";
     const activeMode = document.querySelector("[data-auth-mode].active")?.dataset.authMode || "login";
     const verb = activeMode === "login" ? "Masuk" : "Daftar";
-    const roleText = activeRole === "seller" ? "Petani / Pemasok" : "Konsumen";
+    const roleText = activeRole === "seller" ? "Penjual (Petani & Mlijo)" : "Pembeli";
     document.getElementById("authSubmitBtn").textContent = `${verb} sebagai ${roleText}`;
   }
 

@@ -77,7 +77,7 @@ const INITIAL_PRODUCTS = [
     price: 5500,
     marketPrice: 9500,
     stock: 18,
-    seller: "Mitra Tukang Sayur Keliling Pak Slamet",
+    seller: "Mitra Mlijo Pak Slamet (Keputih)",
     location: "Batu",
     harvestedAt: "Panen subuh ini",
     freshOrder: 1,
@@ -291,8 +291,44 @@ const INITIAL_ORDERS = [
 
 const ORDER_STEPS = [
   "Pesanan Diterima",
-  "Stok Dikonfirmasi Mitra",
-  "Dijemput Tukang Sayur Keliling",
-  "Dalam Pengantaran ke Alamat",
+  "Stok Dikonfirmasi Penjual",
+  "Dijemput Kurir Mlijo",
+  "Dalam Pengantaran Mlijo",
   "Produk Diterima"
+];
+
+const INITIAL_MLIJO = [
+  {
+    id: "ml-1",
+    name: "Pak Slamet",
+    vehicle: "Motor Box Sayur",
+    area: "Keputih, Gebang & Area ITS",
+    schedule: "Pagi 06.00 - 09.30 WIB | Sore 15.30 - 18.00 WIB",
+    fee: 3000,
+    rating: "4.9",
+    ordersDone: 142,
+    status: "Siap Antar"
+  },
+  {
+    id: "ml-2",
+    name: "Bu Yati",
+    vehicle: "Gerobak Motor Keliling",
+    area: "Mulyosari, Kalisari & Sutorejo",
+    schedule: "Pagi 05.30 - 09.00 WIB",
+    fee: 3000,
+    rating: "4.8",
+    ordersDone: 118,
+    status: "Siap Antar"
+  },
+  {
+    id: "ml-3",
+    name: "Mas Hendra",
+    vehicle: "Motor Keranjang Ganda",
+    area: "Sukolilo, Klampis & Manyar",
+    schedule: "Pagi 06.30 - 10.00 WIB | Sore 16.00 - 18.30 WIB",
+    fee: 3000,
+    rating: "4.9",
+    ordersDone: 96,
+    status: "Sedang Keliling"
+  }
 ];
